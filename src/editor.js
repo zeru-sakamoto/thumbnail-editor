@@ -4,6 +4,7 @@
 import { SkinViewer } from 'skinview3d';
 import { writePsd } from 'ag-psd';
 import * as platform from './platform.js';
+import { icon, hydrateIcons, LAYER_ICON } from './icons.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -500,17 +501,16 @@ view.addEventListener('wheel', (e) => {
 /* ---------------- layers panel ---------------- */
 
 function select(id) { selId = id; buildLayers(); buildProps(); requestDraw(); }
-const typeLabel = { image: 'img', skin: 'skin', text: 'txt', fill: 'fill' };
 
 function buildLayers() {
   const ul = $('#layers'); ul.innerHTML = '';
   for (let i = doc.layers.length - 1; i >= 0; i--) {
     const L = doc.layers[i];
-    const eye = el('button', { textContent: '👁', title: 'Show/hide', className: L.visible ? '' : 'off' });
+    const eye = el('button', { title: L.visible ? 'Hide layer' : 'Show layer', className: L.visible ? '' : 'off' }, icon(L.visible ? 'eye' : 'eye-off'));
     eye.onclick = (ev) => { ev.stopPropagation(); L.visible = !L.visible; commit(); buildLayers(); requestDraw(); };
-    const lock = el('button', { textContent: '🔒', title: 'Lock (cannot be clicked on the canvas)', className: L.locked ? '' : 'off' });
+    const lock = el('button', { title: L.locked ? 'Unlock layer' : 'Lock layer (cannot be clicked on the canvas)', className: L.locked ? '' : 'off' }, icon(L.locked ? 'lock' : 'unlock'));
     lock.onclick = (ev) => { ev.stopPropagation(); L.locked = !L.locked; commit(); buildLayers(); };
-    const li = el('li', { className: L.id === selId ? 'sel' : '' }, eye, lock, el('span', { className: 'nm', textContent: L.name }), el('span', { className: 'ty', textContent: typeLabel[L.type] }));
+    const li = el('li', { className: L.id === selId ? 'sel' : '' }, eye, lock, el('span', { className: 'nm', textContent: L.name }), el('span', { className: 'ty', title: L.type }, icon(LAYER_ICON[L.type])));
     li.onclick = () => select(L.id);
     ul.append(li);
   }
@@ -907,7 +907,7 @@ async function exportPSD() {
   } catch (err) { status('Export failed: ' + err); }
 }
 function showRevealButton(p) {
-  const b = el('button', { textContent: 'Show in folder', className: 'inline' });
+  const b = el('button', { className: 'inline' }, icon('folder'), 'Show in folder');
   b.onclick = () => platform.revealInFolder(p);
   $('#status').append(' ', b);
 }
@@ -1014,6 +1014,7 @@ async function selfTest() {
 }
 
 (async () => {
+  hydrateIcons();
   await Promise.all(['Superstar', 'Monocraft'].map((f) => document.fonts.load(`40px "${f}"`).catch(() => {})));
   if (!document.fonts.check('40px "Superstar"')) status('Superstar font not found. Text will use a fallback font.');
   if (location.search.includes('selftest')) { selfTest().catch((err) => console.log('SELFTEST FAIL ' + err.stack)); return; }

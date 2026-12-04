@@ -33,3 +33,4 @@ thumbnail must match the video).
 - `npm run tauri dev`, `npm run tauri build`, `cargo test --manifest-path src-tauri/Cargo.toml`.
 - Browser self-test: `npm run dev`, then open `/?selftest`; it must log `SELFTEST OK`.
 - New Rust commands go in `src-tauri/src/lib.rs` and the `generate_handler!` list; call them from `src/platform.js`.
+- UI icons: pixelarticons only (no emoji). Import the SVG in `src/icons.js`, then use `icon(name)` or a `data-icon` attribute.

@@ -6,7 +6,7 @@ here.
 
 Built with Tauri 2 (Rust backend) and Vite (plain JavaScript frontend). The 3D skins use
 [skinview3d](https://github.com/bs-community/skinview3d) and PSD export uses [ag-psd](https://github.com/Agamnentzar/ag-psd)
-(both MIT).
+(both MIT). UI icons are [pixelarticons](https://github.com/halfmage/pixelarticons) (MIT).
 
 Full notes are in my Obsidian vault: `Notes/Side Projects/Zeru Thumbnail Editor.md`.
 
@@ -30,10 +30,12 @@ Rust tests: `cargo test --manifest-path src-tauri/Cargo.toml`.
 | `index.html` | Page markup |
 | `src/editor.js` | The editor: document model, layers, 3D skin rendering, canvas, panels, undo, export |
 | `src/platform.js` | File access: Tauri dialogs and commands, with browser fallbacks |
+| `src/icons.js` | UI icons (pixelarticons SVGs, bundled as text). Add an icon by importing its SVG there |
 | `src/style.css` | Styles, in the brand colors |
 | `src-tauri/src/lib.rs` | Rust commands (below) and app setup |
 | `src-tauri/tauri.conf.json` | Window, CSP, bundle (NSIS, per-user install) |
 | `src-tauri/capabilities/default.json` | Permissions: core, dialog, opener, window destroy/set-title |
+| `.npmrc` | `legacy-peer-deps=true`, so npm doesn't install React (a peer dependency of pixelarticons that isn't used) |
 | `app-icon.png` | Source for `npx tauri icon app-icon.png` |
 
 ### Rust commands
