@@ -1,0 +1,25 @@
+[package]
+name = "zeru-thumbnail-editor"
+version = "0.1.0"
+description = "Thumbnail editor with posable 3D Minecraft skins"
+authors = ["Zeru Taisho"]
+edition = "2021"
+
+[lib]
+# The `_lib` suffix avoids a bin/lib name clash on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "zeru_thumbnail_editor_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[profile.release]
+lto = "thin"

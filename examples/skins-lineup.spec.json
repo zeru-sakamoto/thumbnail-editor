@@ -1,0 +1,21 @@
+{
+  "name": "skins-lineup",
+  "format": "youtube",
+  "assets": {
+    "default": "C:/Users/My PC/Videos/Content/_assets/skins/zeru_default.png",
+    "christmas": "C:/Users/My PC/Videos/Content/_assets/skins/zeru_christmas.png",
+    "pumpkin": "C:/Users/My PC/Videos/Content/_assets/skins/zeru_pumpkin.png"
+  },
+  "layers": [
+    { "type": "fill", "name": "Background color", "mode": "solid", "color": "#132637" },
+    { "type": "fill", "name": "Vignette", "mode": "vignette", "color": "#060C11", "size": 60, "opacity": 0.8 },
+    { "type": "skin", "name": "Zeru (Christmas)", "asset": "christmas", "model": "default", "x": 300, "y": 470, "scale": 0.85,
+      "pose": { "bodyYaw": 35, "rArmOut": 150, "lArmOut": 150, "headPitch": 12 } },
+    { "type": "skin", "name": "Zeru (Pumpkin)", "asset": "pumpkin", "model": "default", "x": 980, "y": 470, "scale": 0.85,
+      "pose": { "bodyYaw": -35, "rArmFwd": 70, "rArmOut": 35, "lArmFwd": 70, "lArmOut": 35, "headPitch": 8 } },
+    { "type": "skin", "name": "Zeru (Default)", "asset": "default", "model": "default", "x": 640, "y": 440, "scale": 1.05,
+      "pose": { "bodyYaw": 15, "rArmOut": 150, "headYaw": -10, "headPitch": 5 },
+      "glow": { "on": true, "color": "#84C3EC", "size": 40 } },
+    { "type": "text", "name": "Title", "text": "ZERU TAISHO", "x": 640, "y": 95, "size": 110 }
+  ]
+}

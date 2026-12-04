@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Zeru Thumbnails</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<header>
+  <strong class="brand">ZERU THUMBNAILS</strong>
+  <input id="docName" class="name" title="Name used for saved and exported files" spellcheck="false">
+  <select id="format" title="Canvas size"></select>
+  <span class="sep"></span>
+  <button id="btnNew" title="New layout">New</button>
+  <button id="btnOpen" title="Open a .thumb.json or .spec.json layout (Ctrl+O)">Open</button>
+  <button id="btnSave" title="Save layout (Ctrl+S, Ctrl+Shift+S = Save As)">Save</button>
+  <span class="sep"></span>
+  <button id="btnPng" class="primary" title="Export PNG (Ctrl+E)">Export PNG</button>
+  <button id="btnJpg" title="Export JPG (smaller; YouTube's limit is 2 MB)">JPG</button>
+  <button id="btnPsd" title="Export layered PSD for Krita / CLIP STUDIO PAINT">PSD</button>
+  <span class="sep"></span>
+  <label class="chk" title="Show where YouTube / TikTok UI covers the image"><input type="checkbox" id="safe" checked> Safe zones</label>
+  <label class="chk" title="Preview at phone feed size"><input type="checkbox" id="small"> Small preview</label>
+</header>
+<main>
+  <aside id="left">
+    <h3>Add</h3>
+    <div class="add">
+      <button data-add="image" title="Screenshot or any picture (you can also drag & drop or paste)">Image</button>
+      <button data-add="skin" title="Minecraft skin PNG (64×64)">Skin</button>
+      <button data-add="text">Text</button>
+      <button data-add="fill" title="Solid color, edge fade or vignette">Fill</button>
+    </div>
+    <section id="skinSec">
+      <h3>Skins <small id="skinDir"></small></h3>
+      <div id="skinLib" class="skinLib"></div>
+      <div class="layerBtns">
+        <button id="skinRefresh" title="Reload the skin folder">Refresh</button>
+        <button id="skinFolder" title="Choose the skin folder">Folder…</button>
+      </div>
+    </section>
+    <h3>Layers <small>(top first)</small></h3>
+    <ul id="layers"></ul>
+    <div class="layerBtns">
+      <button id="lUp" title="Move up">▲</button>
+      <button id="lDown" title="Move down">▼</button>
+      <button id="lDup" title="Duplicate (Ctrl+D)">Dup</button>
+      <button id="lDel" title="Delete (Del)">Del</button>
+    </div>
+    <div class="help">
+      <b>Mouse:</b> drag to move · wheel to scale · Shift+wheel to rotate · Alt+drag skips snapping<br>
+      <b>Keys:</b> arrows nudge (Shift ×10) · Ctrl+Z / Ctrl+Y · Ctrl+D · Del<br>
+      Drop or paste images anywhere. A 64×64 PNG is added as a skin. Drop a layout to open it.
+    </div>
+  </aside>
+  <section id="stage"><canvas id="view"></canvas></section>
+  <aside id="right"><div id="props"></div></aside>
+</main>
+<footer id="status">Ready.</footer>
+<script type="module" src="/src/editor.js"></script>
+</body>
+</html>
